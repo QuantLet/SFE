@@ -1,5 +1,5 @@
 Name of QuantLet: SFEshortCall
-Published in: "Statistics of Financial Markets, sixth-edition working manuscript, Chapter 1, Figures 1.2 and 1.3"
+Published in: "Statistics of Financial Markets"
 Description: "Prices one written European call and plots the writer’s payoff and financed profit separately at expiry."
 Keywords: "European call, option writer, payoff, Python"
 Author: "Daniel Traian Pele"

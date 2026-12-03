@@ -1,5 +1,5 @@
 Name of QuantLet: SFEforwardFX
-Published in: "Statistics of Financial Markets, sixth-edition working manuscript, Chapter 1, Figure 1.1"
+Published in: "Statistics of Financial Markets"
 Description: "Computes long and short settlements in USD for a forward on EUR 1 million, using two observed euro closes and an illustrative delivery rate of 1.17 USD per EUR."
 Keywords: "FX, forward contract, settlement, Python"
 Author: "Daniel Traian Pele"

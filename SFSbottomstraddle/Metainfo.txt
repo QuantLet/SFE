@@ -1,5 +1,5 @@
 Name of QuantLet: SFSbottomstraddle
-Published in: "Statistics of Financial Markets, sixth-edition working manuscript, Chapter 1, Figure 1.4"
+Published in: "Statistics of Financial Markets"
 Description: "Combines a long call and a long put at the same strike. Calculates the cost, expiry payoff and financed profit per share."
 Keywords: "straddle, option premium, payoff, Python"
 Author: "Daniel Traian Pele"
