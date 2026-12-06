@@ -25,7 +25,7 @@ TAU_STEPS = 61
 USE_ANALYTICAL_SPEED = False
 
 WIDTH, HEIGHT = 1200, 960
-OUTFILE = Path(__file__).with_name("20261206_SFEspeed.png")
+OUTFILE = Path(__file__).with_name("SFEspeed_py.png")
 PIXELS = bytearray(WIDTH * HEIGHT * 4)
 
 
