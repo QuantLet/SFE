@@ -5,4 +5,4 @@ Keywords: asset, black-scholes, call, european-option, financial, graphical repr
 Author: Andreas Golle, Awdesch Melzer
 Author[Python]: OpenAI Codex (at the request of Wolfgang K. Härdle)
 Submitted: Mon, June 08 2015 by Lukas Borke
-Example: 'Run SFEspeed.py to generate a transparent SVG plot of call speed over S in [50,150] and tau in [0.05, 1]. Parameters can be changed in the script.'
+Example: 'Run SFEspeed.py to generate a transparent PNG plot of call speed over S in [50,150] and tau in [0.05, 1]. Parameters can be changed in the script.'
