@@ -12,9 +12,11 @@ import zlib
 from pathlib import Path
 
 
-# QuantLet ranges and parameters
-S_MIN, S_MAX = 50.0, 150.0
-TAU_MIN, TAU_MAX = 0.05, 1.0
+# Edit these ranges to change the plotted spot-price and maturity windows.
+SPOT_RANGE = (50.0, 150.0)
+TAU_RANGE = (0.05, 1.0)
+S_MIN, S_MAX = SPOT_RANGE
+TAU_MIN, TAU_MAX = TAU_RANGE
 STRIKE = 100.0
 RATE = 0.01
 DIVIDEND = 0.0
@@ -76,6 +78,51 @@ def draw_line(p0, p1, color, width=1):
         for oy in range(-radius, radius + 1):
             for ox in range(-radius, radius + 1):
                 blend_pixel(x + ox, y + oy, color)
+
+
+# Compact 5-by-7 lettering keeps the figure self-contained (standard library only).
+FONT = {
+    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
+    "1": ("00100", "01100", "00100", "00100", "00100", "00100", "01110"),
+    "2": ("01110", "10001", "00001", "00010", "00100", "01000", "11111"),
+    "3": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"),
+    "4": ("00010", "00110", "01010", "10010", "11111", "00010", "00010"),
+    "5": ("11111", "10000", "10000", "11110", "00001", "00001", "11110"),
+    "6": ("01110", "10000", "10000", "11110", "10001", "10001", "01110"),
+    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
+    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
+    "9": ("01110", "10001", "10001", "01111", "00001", "00001", "01110"),
+    ".": ("00000", "00000", "00000", "00000", "00000", "00110", "00110"),
+    "-": ("00000", "00000", "00000", "11111", "00000", "00000", "00000"),
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "C": ("01110", "10001", "10000", "10000", "10000", "10001", "01110"),
+    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "I": ("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    " ": ("00000", "00000", "00000", "00000", "00000", "00000", "00000"),
+}
+
+
+def draw_text(x, y, text, color=(43, 51, 57, 255), scale=2, centered=False):
+    text = text.upper()
+    char_step = 6 * scale
+    if centered:
+        x -= (len(text) * char_step - scale) / 2
+    for index, character in enumerate(text):
+        glyph = FONT.get(character, FONT[" "])
+        for row, pattern in enumerate(glyph):
+            for col, bit in enumerate(pattern):
+                if bit == "1":
+                    x0 = int(round(x + index * char_step + col * scale))
+                    y0 = int(round(y + row * scale))
+                    for dy in range(scale):
+                        for dx in range(scale):
+                            blend_pixel(x0 + dx, y0 + dy, color)
 
 
 def fill_polygon(points, color):
@@ -184,6 +231,42 @@ def draw_backdrop():
         draw_line(project(*corners[i])[:2], project(*corners[j])[:2], edge, 2)
 
 
+def draw_axes():
+    """Add numeric spot and maturity scales along the two floor axes."""
+    ink = (43, 51, 57, 255)
+    tick_ink = (57, 65, 71, 240)
+    fractions = [i / 5.0 for i in range(6)]
+
+    # Maturity tau runs from the front-left floor corner to the front-right.
+    tau_start = project(0, 0, 0)[:2]
+    tau_end = project(1, 0, 0)[:2]
+    dx, dy = tau_end[0] - tau_start[0], tau_end[1] - tau_start[1]
+    length = math.hypot(dx, dy)
+    nx, ny = -dy / length, dx / length
+    for fraction in fractions:
+        value = TAU_MIN + fraction * (TAU_MAX - TAU_MIN)
+        px, py = project(fraction, 0, 0)[:2]
+        draw_line((px - 4 * nx, py - 4 * ny), (px + 4 * nx, py + 4 * ny), tick_ink, 2)
+        draw_text(px + 18 * nx, py + 18 * ny - 7, "%.2f" % value,
+                  color=ink, centered=True)
+
+    # Spot price runs from the same corner toward the back-right floor corner.
+    spot_start = project(0, 0, 0)[:2]
+    spot_end = project(0, 1, 0)[:2]
+    dx, dy = spot_end[0] - spot_start[0], spot_end[1] - spot_start[1]
+    length = math.hypot(dx, dy)
+    nx, ny = dy / length, -dx / length  # outward, above and left of this edge
+    for fraction in fractions:
+        value = S_MIN + fraction * (S_MAX - S_MIN)
+        px, py = project(0, fraction, 0)[:2]
+        draw_line((px - 4 * nx, py - 4 * ny), (px + 4 * nx, py + 4 * ny), tick_ink, 2)
+        draw_text(px - 58, py + 9, "%g" % value,
+                  color=ink, centered=True)
+
+    draw_text(650, 902, "TAU", color=ink)
+    draw_text(180, 555, "SPOT S", color=ink)
+
+
 def render_surface():
     spots = [S_MIN + (S_MAX - S_MIN) * i / (S_STEPS - 1) for i in range(S_STEPS)]
     taus = [TAU_MIN + (TAU_MAX - TAU_MIN) * j / (TAU_STEPS - 1) for j in range(TAU_STEPS)]
@@ -229,6 +312,7 @@ def render_surface():
 def main():
     draw_backdrop()
     low, high = render_surface()
+    draw_axes()
     save_png(OUTFILE)
     print("Wrote %s" % OUTFILE)
     print("Speed range: %.6g to %.6g" % (low, high))
