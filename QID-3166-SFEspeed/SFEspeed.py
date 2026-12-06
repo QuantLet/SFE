@@ -25,7 +25,7 @@ TAU_STEPS = 61
 USE_ANALYTICAL_SPEED = False
 
 WIDTH, HEIGHT = 1200, 960
-OUTFILE = Path(__file__).with_name("SFEspeed_py.png")
+OUTFILE = Path(__file__).with_name("20261206_SFEspeed.png")
 PIXELS = bytearray(WIDTH * HEIGHT * 4)
 
 
@@ -161,13 +161,7 @@ def project(x, y, z):
 
 
 def draw_backdrop():
-    # Visible floor and two vertical panes, with a transparent canvas around them.
-    floor = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
-    ywall = [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)]
-    xwall = [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]
-    for pane in (floor, ywall, xwall):
-        fill_polygon([project(*p)[:2] for p in pane], (245, 247, 248, 140))
-
+    # Keep the canvas and 3D panes fully transparent; draw only their grid lines.
     grid = (130, 136, 141, 175)
     edge = (88, 96, 102, 220)
     ticks = [i / 5.0 for i in range(6)]
