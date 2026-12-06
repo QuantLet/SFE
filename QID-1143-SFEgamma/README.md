@@ -19,10 +19,15 @@ Author: Wolfgang K. Haerdle
 
 Submitted: Mon, November 24 2014 by Awdesch Melzer
 
-Example: For given [lower, upper] bound of Asset price S like [50,150] and [lower, upper] bound of time to maturity tau like [0.01, 1] a plot of the Gamma of a call option is produced.
+Example: For [50,150] spot prices and maturities in [0.01,1], the call option Gamma surface is produced.
+
+Python implementation: Run `SFEgamma.py` to create the transparent PNG `SFEgamma_py.png`. Edit `SPOT_RANGE` and `TAU_RANGE` in the script to change the plotted ranges.
 
 ```
 <div align="center">
-<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1143-SFEgamma/SFEgamma-1.png" alt="Image" />
+<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1143-SFEgamma/SFEgamma-1.png" alt="Original R output" />
 </div>
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1143-SFEgamma/SFEgamma_py.png" alt="Transparent Python Gamma surface" />
+</div>
