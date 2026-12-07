@@ -8,6 +8,8 @@ light gray pane grids, and a viridis-style height scale.
 
 import math
 import struct
+import subprocess
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -28,6 +30,10 @@ USE_ANALYTICAL_SPEED = False
 
 WIDTH, HEIGHT = 1200, 960
 OUTFILE = Path(__file__).with_name("SFEspeed_py.png")
+MOVIE_OUTFILE = Path(__file__).with_name("SFEspeed_turning.gif")
+MOVIE_ENCODER = Path(__file__).with_name("SFEspeed_movie_encoder.swift")
+MOVIE_FRAMES = 36
+MOVIE_FPS = 12
 PIXELS = bytearray(WIDTH * HEIGHT * 4)
 
 
@@ -231,7 +237,7 @@ def draw_backdrop():
         draw_line(project(*corners[i])[:2], project(*corners[j])[:2], edge, 2)
 
 
-def draw_axes():
+def draw_axes(include_titles=True):
     """Add numeric spot and maturity scales along the two floor axes."""
     ink = (43, 51, 57, 255)
     tick_ink = (57, 65, 71, 240)
@@ -263,8 +269,9 @@ def draw_axes():
         draw_text(px - 58, py + 9, "%g" % value,
                   color=ink, centered=True)
 
-    draw_text(650, 902, "TAU", color=ink)
-    draw_text(180, 555, "SPOT S", color=ink)
+    if include_titles:
+        draw_text(650, 902, "TAU", color=ink)
+        draw_text(180, 555, "SPOT S", color=ink)
 
 
 def render_surface():
@@ -309,13 +316,54 @@ def render_surface():
     return z_min, z_max
 
 
-def main():
+def set_camera(azimuth_degrees):
+    global AZIMUTH, VIEW, RIGHT, UP
+    AZIMUTH = math.radians(azimuth_degrees)
+    VIEW = (math.cos(ELEVATION) * math.cos(AZIMUTH),
+            math.cos(ELEVATION) * math.sin(AZIMUTH), math.sin(ELEVATION))
+    RIGHT = (-math.sin(AZIMUTH), math.cos(AZIMUTH), 0.0)
+    UP = (-math.sin(ELEVATION) * math.cos(AZIMUTH),
+          -math.sin(ELEVATION) * math.sin(AZIMUTH), math.cos(ELEVATION))
+
+
+def render_frame(path, azimuth_degrees, include_titles=True):
+    global PIXELS
+    PIXELS = bytearray(WIDTH * HEIGHT * 4)
+    set_camera(azimuth_degrees)
     draw_backdrop()
     low, high = render_surface()
-    draw_axes()
-    save_png(OUTFILE)
+    draw_axes(include_titles=include_titles)
+    save_png(path)
+    return low, high
+
+
+def render_turning_movie():
+    global WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y
+    saved_layout = (WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y)
+    WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y = 800, 640, 400.0, 400.0, 350.0
+    if not MOVIE_ENCODER.exists():
+        raise FileNotFoundError("Movie encoder helper is missing: %s" % MOVIE_ENCODER)
+    with tempfile.TemporaryDirectory(prefix="sfespeed_frames_") as temporary:
+        frame_dir = Path(temporary)
+        for i in range(MOVIE_FRAMES):
+            angle = -48.0 + 360.0 * i / MOVIE_FRAMES
+            frame_path = frame_dir / ("frame_%03d.png" % i)
+            render_frame(frame_path, angle, include_titles=False)
+            print("Rendered transparent rotation frame %d/%d" % (i + 1, MOVIE_FRAMES))
+        module_cache = frame_dir / "swift_module_cache"
+        module_cache.mkdir()
+        subprocess.run(["swift", "-module-cache-path", str(module_cache),
+                        str(MOVIE_ENCODER), str(frame_dir),
+                        str(MOVIE_OUTFILE), str(MOVIE_FPS)], check=True)
+    WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y = saved_layout
+
+
+def main():
+    low, high = render_frame(OUTFILE, -48.0, include_titles=True)
     print("Wrote %s" % OUTFILE)
     print("Speed range: %.6g to %.6g" % (low, high))
+    render_turning_movie()
+    print("Wrote transparent animated GIF %s" % MOVIE_OUTFILE)
 
 
 if __name__ == "__main__":
