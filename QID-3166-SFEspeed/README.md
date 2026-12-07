@@ -19,10 +19,13 @@ Author[Python]: OpenAI Codex (at the request of Wolfgang K. Härdle)
 
 Submitted: Mon, June 08 2015 by Lukas Borke
 
-Example: Run SFEspeed.py to generate a transparent PNG plot of call speed over S in [50,150] and tau in [0.05, 1]. Parameters can be changed in the script.
-
+Example: Run SFEspeed.py on macOS to generate a transparent PNG plot and a looping, transparent GIF of the rotating surface. Parameters can be changed in the script. The GIF encoder helper uses the macOS Swift ImageIO framework.
 ```
-<div align="center">
-<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-3166-SFEspeed/SFEspeed-1.png" alt="Image" />
-</div>
 
+**Transparent PNG**
+
+![SFE speed surface](SFEspeed_py.png)
+
+**Rotating surface (transparent GIF)**
+
+![Rotating SFE speed surface](SFEspeed_turning.gif)
