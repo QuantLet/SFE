@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draw a transparent, perspective 3D PNG of Black–Scholes call speed.
+"""Draw a transparent-background 3D PNG of Black–Scholes call speed.
 
-This standalone implementation uses only the Python standard library. The
-view follows the usual 3D surface-plot convention: a perspective surface,
-light gray pane grids, and a viridis-style height scale.
+This standalone implementation uses only the Python standard library. It
+keeps the exterior transparent and draws the plot box with white panes, light
+gray grids, and a viridis-style height scale.
 """
 
 import math
@@ -189,7 +189,7 @@ def surface_color(t):
 
 
 # Perspective camera: familiar slightly elevated, three-quarter 3D view.
-AZIMUTH = math.radians(-48.0)
+AZIMUTH = math.radians(160.0)
 ELEVATION = math.radians(27.0)
 VIEW = (math.cos(ELEVATION) * math.cos(AZIMUTH),
         math.cos(ELEVATION) * math.sin(AZIMUTH),
@@ -200,7 +200,7 @@ UP = (-math.sin(ELEVATION) * math.cos(AZIMUTH),
 CAMERA_DISTANCE = 3.25
 FOCAL_LENGTH = 2.45
 SCALE = 610.0
-CENTER_X, CENTER_Y = 600.0, 530.0
+CENTER_X, CENTER_Y = 600.0, 400.0
 
 
 def project(x, y, z):
@@ -214,20 +214,34 @@ def project(x, y, z):
 
 
 def draw_backdrop():
-    # Keep the canvas and 3D panes fully transparent; draw only their grid lines.
-    grid = (130, 136, 141, 175)
-    edge = (88, 96, 102, 220)
+    # Opaque light panes make the plot box readable; the canvas outside stays
+    # transparent. Select the two walls facing the current camera.
+    pane = (250, 250, 250, 255)
+    grid = (145, 145, 145, 225)
+    edge = (105, 105, 105, 255)
     ticks = [i / 5.0 for i in range(6)]
+    x_wall = 0.0 if VIEW[0] < 0 else 1.0
+    y_wall = 0.0 if VIEW[1] < 0 else 1.0
+
+    fill_polygon([project(0, 0, 0)[:2], project(1, 0, 0)[:2],
+                  project(1, 1, 0)[:2], project(0, 1, 0)[:2]], pane)
+    for wall_x in (0.0, 1.0):
+        fill_polygon([project(wall_x, 0, 0)[:2], project(wall_x, 1, 0)[:2],
+                      project(wall_x, 1, 1)[:2], project(wall_x, 0, 1)[:2]], pane)
+    for wall_y in (0.0, 1.0):
+        fill_polygon([project(0, wall_y, 0)[:2], project(1, wall_y, 0)[:2],
+                      project(1, wall_y, 1)[:2], project(0, wall_y, 1)[:2]], pane)
+
     # Floor grid.
     for a in ticks:
         draw_line(project(a, 0, 0)[:2], project(a, 1, 0)[:2], grid, 2)
         draw_line(project(0, a, 0)[:2], project(1, a, 0)[:2], grid, 2)
-    # Back and side wall grid.
+    # Camera-facing side walls.
     for a in ticks:
-        draw_line(project(a, 0, 0)[:2], project(a, 0, 1)[:2], grid, 2)
-        draw_line(project(0, 0, a)[:2], project(1, 0, a)[:2], grid, 2)
-        draw_line(project(1, a, 0)[:2], project(1, a, 1)[:2], grid, 2)
-        draw_line(project(1, 0, a)[:2], project(1, 1, a)[:2], grid, 2)
+        draw_line(project(x_wall, a, 0)[:2], project(x_wall, a, 1)[:2], grid, 2)
+        draw_line(project(x_wall, 0, a)[:2], project(x_wall, 1, a)[:2], grid, 2)
+        draw_line(project(a, y_wall, 0)[:2], project(a, y_wall, 1)[:2], grid, 2)
+        draw_line(project(0, y_wall, a)[:2], project(1, y_wall, a)[:2], grid, 2)
     # Cube frame.
     corners = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0),
                (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]
@@ -242,36 +256,47 @@ def draw_axes(include_titles=True):
     ink = (43, 51, 57, 255)
     tick_ink = (57, 65, 71, 240)
     fractions = [i / 5.0 for i in range(6)]
+    x_wall = 0.0 if VIEW[0] < 0 else 1.0
+    y_wall = 0.0 if VIEW[1] < 0 else 1.0
 
-    # Maturity tau runs from the front-left floor corner to the front-right.
-    tau_start = project(0, 0, 0)[:2]
-    tau_end = project(1, 0, 0)[:2]
+    # Put scales on the two floor edges facing the camera.
+    tau_start = project(0, y_wall, 0)[:2]
+    tau_end = project(1, y_wall, 0)[:2]
     dx, dy = tau_end[0] - tau_start[0], tau_end[1] - tau_start[1]
     length = math.hypot(dx, dy)
     nx, ny = -dy / length, dx / length
+    midpoint = ((tau_start[0] + tau_end[0]) / 2,
+                (tau_start[1] + tau_end[1]) / 2)
+    center = project(0.5, 0.5, 0)[:2]
+    if (center[0] - midpoint[0]) * nx + (center[1] - midpoint[1]) * ny > 0:
+        nx, ny = -nx, -ny
     for fraction in fractions:
         value = TAU_MIN + fraction * (TAU_MAX - TAU_MIN)
-        px, py = project(fraction, 0, 0)[:2]
+        px, py = project(fraction, y_wall, 0)[:2]
         draw_line((px - 4 * nx, py - 4 * ny), (px + 4 * nx, py + 4 * ny), tick_ink, 2)
-        draw_text(px + 18 * nx, py + 18 * ny - 7, "%.2f" % value,
+        draw_text(px + 16 * nx, py + 16 * ny - 7, "%.2f" % value,
                   color=ink, centered=True)
+    tau_midpoint, tau_nx, tau_ny = midpoint, nx, ny
 
-    # Spot price runs from the same corner toward the back-right floor corner.
-    spot_start = project(0, 0, 0)[:2]
-    spot_end = project(0, 1, 0)[:2]
+    spot_start = project(x_wall, 0, 0)[:2]
+    spot_end = project(x_wall, 1, 0)[:2]
     dx, dy = spot_end[0] - spot_start[0], spot_end[1] - spot_start[1]
     length = math.hypot(dx, dy)
-    nx, ny = dy / length, -dx / length  # outward, above and left of this edge
+    nx, ny = dy / length, -dx / length
+    midpoint = ((spot_start[0] + spot_end[0]) / 2,
+                (spot_start[1] + spot_end[1]) / 2)
+    if (center[0] - midpoint[0]) * nx + (center[1] - midpoint[1]) * ny > 0:
+        nx, ny = -nx, -ny
     for fraction in fractions:
         value = S_MIN + fraction * (S_MAX - S_MIN)
-        px, py = project(0, fraction, 0)[:2]
+        px, py = project(x_wall, fraction, 0)[:2]
         draw_line((px - 4 * nx, py - 4 * ny), (px + 4 * nx, py + 4 * ny), tick_ink, 2)
-        draw_text(px - 58, py + 9, "%g" % value,
+        draw_text(px + 16 * nx, py + 16 * ny - 7, "%g" % value,
                   color=ink, centered=True)
 
     if include_titles:
-        draw_text(650, 902, "TAU", color=ink)
-        draw_text(180, 555, "SPOT S", color=ink)
+        draw_text(300, 815, "TAU", color=ink, scale=3, centered=True)
+        draw_text(690, 870, "SPOT S", color=ink, scale=3, centered=True)
 
 
 def render_surface():
@@ -281,7 +306,10 @@ def render_surface():
     z_min = min(min(row) for row in values)
     z_max = max(max(row) for row in values)
     z_scale = z_max - z_min
-    z_norm = [[(value - z_min) / z_scale for value in row] for row in values]
+    # Compress mid-to-high values so the upper region reads as a broad plateau,
+    # while retaining the deep, narrow minimum seen in the source plot.
+    z_norm = [[((value - z_min) / z_scale) ** 0.5 for value in row]
+              for row in values]
 
     faces = []
     for j in range(TAU_STEPS - 1):
@@ -340,13 +368,13 @@ def render_frame(path, azimuth_degrees, include_titles=True):
 def render_turning_movie():
     global WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y
     saved_layout = (WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y)
-    WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y = 800, 640, 400.0, 400.0, 350.0
+    WIDTH, HEIGHT, SCALE, CENTER_X, CENTER_Y = 480, 384, 240.0, 240.0, 210.0
     if not MOVIE_ENCODER.exists():
         raise FileNotFoundError("Movie encoder helper is missing: %s" % MOVIE_ENCODER)
     with tempfile.TemporaryDirectory(prefix="sfespeed_frames_") as temporary:
         frame_dir = Path(temporary)
         for i in range(MOVIE_FRAMES):
-            angle = -48.0 + 360.0 * i / MOVIE_FRAMES
+            angle = 160.0 + 360.0 * i / MOVIE_FRAMES
             frame_path = frame_dir / ("frame_%03d.png" % i)
             render_frame(frame_path, angle, include_titles=False)
             print("Rendered transparent rotation frame %d/%d" % (i + 1, MOVIE_FRAMES))
@@ -359,7 +387,7 @@ def render_turning_movie():
 
 
 def main():
-    low, high = render_frame(OUTFILE, -48.0, include_titles=True)
+    low, high = render_frame(OUTFILE, 160.0, include_titles=True)
     print("Wrote %s" % OUTFILE)
     print("Speed range: %.6g to %.6g" % (low, high))
     render_turning_movie()

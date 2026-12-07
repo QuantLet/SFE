@@ -19,10 +19,10 @@ Author[Python]: OpenAI Codex (at the request of Wolfgang K. Härdle)
 
 Submitted: Mon, June 08 2015 by Lukas Borke
 
-Example: Run SFEspeed.py on macOS to generate a transparent PNG plot and a looping, transparent GIF of the rotating surface. Parameters can be changed in the script. The GIF encoder helper uses the macOS Swift ImageIO framework.
+Example: Run SFEspeed.py on macOS to generate a PNG with a transparent exterior and light plot panes, and a looping transparent GIF of the rotating surface. Parameters can be changed in the script. The GIF encoder helper uses the macOS Swift ImageIO framework.
 ```
 
-**Transparent PNG**
+**PNG plot**
 
 ![SFE speed surface](SFEspeed_py.png)
 
