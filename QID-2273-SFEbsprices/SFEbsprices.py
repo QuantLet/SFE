@@ -83,6 +83,36 @@ def line(p0, p1, color, width=1, dashed=False):
                 pixel(x + ox, y + oy, color)
 
 
+def polyline(points, color, width=1, dashed=False):
+    """Draw a continuous path; dash phase carries across short curve segments."""
+    phase_distance = 0.0
+    dash_length, gap_length = 12.0, 8.0
+    for p0, p1 in zip(points[:-1], points[1:]):
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        length = math.hypot(dx, dy)
+        if length == 0:
+            continue
+        position = 0.0
+        while position < length:
+            if not dashed:
+                next_position = length
+                draw = True
+            else:
+                phase = phase_distance % (dash_length + gap_length)
+                draw = phase < dash_length
+                boundary = dash_length if draw else dash_length + gap_length
+                step = boundary - phase
+                next_position = min(length, position + step)
+            if draw:
+                a = position / length
+                b = next_position / length
+                line((p0[0] + a * dx, p0[1] + a * dy),
+                     (p0[0] + b * dx, p0[1] + b * dy), color, width)
+            travelled = next_position - position
+            position = next_position
+            phase_distance += travelled
+
+
 def text(x, y, label, color=INK, scale=2, centered=False, halo=True):
     label = label.upper()
     step = 6 * scale
@@ -173,8 +203,7 @@ def draw_panel(x0, title, sigma):
     # Long maturity is solid blue; near-expiry maturity is dotted red.
     for prices, color, dashed in ((long_prices, BLUE, False), (short_prices, RED, True)):
         points = [xy(s, p) for s, p in zip(spots, prices)]
-        for a, b in zip(points[:-1], points[1:]):
-            line(a, b, color, 4, dashed)
+        polyline(points, color, 4, dashed)
 
     text((x0 + x1) / 2, 75, title, color=INK, centered=True, scale=3)
     text(x0 - 72, y0 - 20, "C(S,TAU)", centered=True)
