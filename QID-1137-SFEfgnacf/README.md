@@ -17,10 +17,31 @@ See also: SFEacfar1, SFEacfar2, SFEacfma1, SFEacfma2, SFEpacfar2, SFEpacfma2
 
 Author: Piotr Majer, Marius Sterling
 
+Author[Python]: Wolfgang K. Härdle
+
 Submitted: Fri, June 13 2014 by Philipp Gschoepf
 
+Submitted[Python]: Mon, December 14 2026
+
 ```
+
+## Python
+
+Run [SFEfgnacf.py](SFEfgnacf.py) from this directory with NumPy and Matplotlib installed.
+
+```bash
+python3 SFEfgnacf.py
+```
+
+The script simulates 1,000 observations for each Hurst exponent using circulant embedding and a fixed seed. It saves the transparent figure below as `SFEfgnacf_py.png`. Change `SEED` to generate new paths.
+
+![Two simulated paths with sample and theoretical autocorrelations for H = 0.2 and H = 0.8](SFEfgnacf_py.png)
+
+For $H = 0.2$, successive increments tend to reverse direction. For $H = 0.8$, the theoretical autocorrelation decays as $\rho(k) \sim 0.48 k^{-0.4}$. The sum of these correlations diverges, which gives the process long memory. The dashed lines show approximate pointwise 95% limits under white noise.
+
+## Original R output
+
 <div align="center">
-<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1137-SFEfgnacf/SFEfgnacf-1.png" alt="Image" />
+<img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1137-SFEfgnacf/SFEfgnacf-1.png" alt="Original R simulation and sample autocorrelations" />
 </div>
 

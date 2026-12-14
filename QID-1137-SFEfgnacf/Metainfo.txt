@@ -10,4 +10,10 @@ See also: SFEacfar1, SFEacfar2, SFEacfma1, SFEacfma2, SFEpacfar2, SFEpacfma2
 
 Author: Piotr Majer, Marius Sterling
 
+Author[Python]: Wolfgang K. Härdle
+
 Submitted: Fri, June 13 2014 by Philipp Gschoepf
+
+Submitted[Python]: Mon, December 14 2026
+
+Example: 'Run SFEfgnacf.py with NumPy and Matplotlib to compare the sample and theoretical autocorrelations of fractional Gaussian noise for H = 0.2 and H = 0.8.'
