@@ -46,3 +46,13 @@ Compare the exact autocorrelations and unit shock responses of ARFIMA(0, 0.3, 0)
 Run [SFEarfima_decay.py](SFEarfima_decay.py) with `python3 SFEarfima_decay.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Autocorrelations and shock responses](SFEarfima_decay.png)](SFEarfima_decay.pdf)
+
+## SFE6 · Persistence after a level shift
+
+A shift in the mean induces apparent persistence in independent noise. Compare the sample ACF before and after removing local means. The second figure contrasts the variance of changes over increasing horizons for a random walk and ARFIMA(0, 0.4, 0).
+
+Run [SFEarfima_diagnostics.py](SFEarfima_diagnostics.py) with `python3 SFEarfima_diagnostics.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Persistence after a level shift](SFEarfima_shift.png)](SFEarfima_shift.pdf)
+
+[![Variance of changes by horizon](SFEarfima_horizon.png)](SFEarfima_horizon.pdf)

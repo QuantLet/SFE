@@ -62,3 +62,13 @@ Run [SFEfgnacf_blocks.py](SFEfgnacf_blocks.py) with `python3 SFEfgnacf_blocks.py
 [![Block variance and the Hurst exponent](SFEfgnacf_blocks.png)](SFEfgnacf_blocks.pdf)
 
 [![Fractional Gaussian increments](SFEfgnacf_increments.png)](SFEfgnacf_increments.pdf)
+
+## SFE6 · Fractional Gaussian noise
+
+The autocorrelation of fractional Gaussian noise decays with exponent 2H − 2. Compare the absolute correlations on logarithmic axes and the sample and theoretical ACFs for 512 increments at H = 0.2 and 0.8.
+
+Run [SFEfgnacf_tail.py](SFEfgnacf_tail.py) with `python3 SFEfgnacf_tail.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Fractional Gaussian noise](SFEfgnacf_tail.png)](SFEfgnacf_tail.pdf)
+
+[![Sample and theoretical correlations](SFEfgnacf_sample.png)](SFEfgnacf_sample.pdf)

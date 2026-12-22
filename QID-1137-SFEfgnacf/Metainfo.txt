@@ -25,3 +25,7 @@ Updated[SFE6Hurst]: 2026-12-22
 Description[SFE6Scaling]: Compare the variance of block means for three Hurst exponents. Verify the power law by summing the exact increment correlations. Recover the first 128 unit-variance increments from each simulated fractional Brownian path.
 Python[SFE6Scaling]: SFEfgnacf_blocks.py
 Updated[SFE6Scaling]: 2026-12-22
+
+Description[SFE6Detection]: The autocorrelation of fractional Gaussian noise decays with exponent 2H − 2. Compare the absolute correlations on logarithmic axes and the sample and theoretical ACFs for 512 increments at H = 0.2 and 0.8.
+Python[SFE6Detection]: SFEfgnacf_tail.py
+Updated[SFE6Detection]: 2026-12-22

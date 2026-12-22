@@ -29,3 +29,7 @@ Updated[SFE6DAXView]: 2026-12-22
 Description[SFE6Scaling]: Estimate H from the log variance of nonoverlapping block averages of absolute DAX log returns versus log block length. Use 1, 2, 4, 8, 16, 32 and 64 trading days, discarding incomplete final blocks. Compare the observed series with the pointwise median of 500 random permutations. The slope estimates are descriptive and cannot establish long memory on their own. The script reads the fixed Yahoo Finance ^GDAXI snapshot for 3 January 2005 through 21 December 2026 or accepts a local date,value CSV as its first argument.
 Python[SFE6Scaling]: SFEDAXlogreturns_hurst.py
 Updated[SFE6Scaling]: 2026-12-22
+
+Description[SFE6Detection]: The rescaled variance test of Giraitis et al. (2003), https://doi.org/10.1016/S0304-4076(02)00197-5, compares daily DAX log returns and their absolute values over 2005–2026. For absolute returns the statistic exceeds the asymptotic 5% threshold at bandwidth 20 and falls below it at 100. The script reads a pinned Yahoo Finance data mirror or accepts the local CSV path as its first argument.
+Python[SFE6Detection]: SFEDAXlogreturns_vs.py
+Updated[SFE6Detection]: 2026-12-22

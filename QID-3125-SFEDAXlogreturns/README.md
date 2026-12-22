@@ -57,3 +57,11 @@ Estimate H from the log variance of nonoverlapping block averages of absolute DA
 Run [SFEDAXlogreturns_hurst.py](SFEDAXlogreturns_hurst.py) with `python3 SFEDAXlogreturns_hurst.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Hurst project with absolute DAX returns](SFEDAXlogreturns_hurst.png)](SFEDAXlogreturns_hurst.pdf)
+
+## SFE6 · Rescaled variance of DAX returns
+
+The rescaled variance test of Giraitis et al. (2003), https://doi.org/10.1016/S0304-4076(02)00197-5, compares daily DAX log returns and their absolute values over 2005–2026. For absolute returns the statistic exceeds the asymptotic 5% threshold at bandwidth 20 and falls below it at 100. The script reads a pinned Yahoo Finance data mirror or accepts the local CSV path as its first argument.
+
+Run [SFEDAXlogreturns_vs.py](SFEDAXlogreturns_vs.py) with `python3 SFEDAXlogreturns_vs.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Rescaled variance of DAX returns](SFEDAXlogreturns_vs.png)](SFEDAXlogreturns_vs.pdf)
