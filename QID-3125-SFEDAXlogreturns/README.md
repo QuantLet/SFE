@@ -42,3 +42,10 @@ Input: The datafile contains daily price data from 07.05.2004 to 07.05.2014 for 
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-3125-SFEDAXlogreturns/SFEDAXlogreturns_r.png" alt="Image" />
 </div>
 
+## SFE6 · DAX since 2005
+
+Daily DAX levels and 5,579 log returns from January 2005 through 21 December 2026. Red marks the 43 absolute returns above 5%.
+
+Run [`SFEDAXlogreturns_2005.py`](SFEDAXlogreturns_2005.py) with Python 3, NumPy and Matplotlib. The script reads a fixed Yahoo Finance ^GDAXI snapshot or accepts a local date,value CSV as its first argument. Select the transparent PNG below for the vector PDF.
+
+[![DAX since 2005](SFEDAXlogreturns_2005.png)](SFEDAXlogreturns_2005.pdf)

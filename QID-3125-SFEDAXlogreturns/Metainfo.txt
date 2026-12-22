@@ -21,3 +21,7 @@ corresponding index data. This code makes only use of the date and DAX variables
 Description[SFE6]: Daily DAX log returns in percent from 2 January 2018 to 21 December 2026.
 Python[SFE6]: SFEDAXlogreturns.py
 Updated[SFE6]: 2026-12-22
+
+Description[SFE6DAXView]: Daily DAX levels and 5,579 log returns from January 2005 through 21 December 2026. Red marks the 43 absolute returns above 5%.
+Python[SFE6DAXView]: SFEDAXlogreturns_2005.py
+Updated[SFE6DAXView]: 2026-12-22
