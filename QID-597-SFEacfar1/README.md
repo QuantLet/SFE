@@ -4,6 +4,18 @@
 </a>
 </div>
 
+## SFE6 · Chapter 14
+
+AR(1) and power-law autocorrelations with identical lag-one values. The simulation also compares AR coefficients of 0.9 and −0.9.
+
+Run `python SFEacfar1.py` with NumPy and Matplotlib and statsmodels. The AR(1) ACF is geometric. The comparison curve (1 + k)^(−0.4) has a divergent sum.
+
+[![SFEacfar1_decay](SFEacfar1_decay.png)](SFEacfar1_decay.pdf)
+
+The figures have transparent backgrounds. Click a figure for its PDF.
+
+
+
 ```
 Name of QuantLet: SFEacfar1
 

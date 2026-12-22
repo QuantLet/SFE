@@ -4,6 +4,18 @@
 </a>
 </div>
 
+## SFE6 · Chapter 14
+
+Daily DAX log returns in percent from 2 January 2018 to 21 December 2026.
+
+Run `python SFEDAXlogreturns.py` with NumPy and Matplotlib. The script reads a [fixed Yahoo Finance ^GDAXI snapshot](https://github.com/achl0902-web/back-testing/blob/1299711f0c0449f0dd10d70bc22285e90e72384e/qld/data/macro/Y_GDAXI.csv) and uses 2,279 adjusted closes from 2 January 2018 through 21 December 2026. For offline use, pass the path to the downloaded CSV as the first argument.
+
+[![SFEDAXlogreturns_SFE6](SFEDAXlogreturns_SFE6.png)](SFEDAXlogreturns_SFE6.pdf)
+
+The figures have transparent backgrounds. Click a figure for its PDF.
+
+
+
 ```
 Name of QuantLet: SFEDAXlogreturns
 

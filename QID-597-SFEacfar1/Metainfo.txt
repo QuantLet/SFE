@@ -21,3 +21,7 @@ Input:
 Example: 
 - 1: a=0.9, lag=30
 - 2: a=-0.9, lag=30
+
+Description[SFE6]: AR(1) and power-law autocorrelations with identical lag-one values. The simulation also compares AR coefficients of 0.9 and −0.9.
+Python[SFE6]: SFEacfar1.py
+Updated[SFE6]: 2026-12-22

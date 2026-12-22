@@ -17,3 +17,7 @@ Datafile: 2004-2014_dax_ftse.csv
 Input: 'The datafile contains daily price data from 07.05.2004 to 07.05.2014 for 
 selected companies which are part of DAX30 and FTSE100 as well as the 
 corresponding index data. This code makes only use of the date and DAX variables.'
+
+Description[SFE6]: Daily DAX log returns in percent from 2 January 2018 to 21 December 2026.
+Python[SFE6]: SFEDAXlogreturns.py
+Updated[SFE6]: 2026-12-22
