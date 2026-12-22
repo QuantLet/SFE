@@ -4,6 +4,17 @@
 </a>
 </div>
 
+## SFE6 · Long memory, slides 9–10
+
+Compute fractional differencing coefficients for d = 0.4 and impulse responses for d = 0.2 and 0.4. Check that the filters invert each other through lag 50.
+
+Run [SFE_arfima_filters.py](SFE_arfima_filters.py) with `python3 SFE_arfima_filters.py` in this folder. NumPy and Matplotlib are required. Each transparent PNG below links to its vector PDF.
+
+[![Fractional differences](SFE_arfima_difference.png)](SFE_arfima_difference.pdf)
+
+[![Impulse responses](SFE_arfima_response.png)](SFE_arfima_response.pdf)
+
+
 ```
 Name of QuantLet: SFE_arfima
 

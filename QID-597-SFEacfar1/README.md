@@ -4,6 +4,15 @@
 </a>
 </div>
 
+## SFE6 · Long memory, slide 6
+
+Compare cumulative absolute autocorrelations for an AR(1) process and a power law with the same lag-one correlation.
+
+Run [SFEacfar1_sums.py](SFEacfar1_sums.py) with `python3 SFEacfar1_sums.py` in this folder. NumPy and Matplotlib are required. Each transparent PNG below links to its vector PDF.
+
+[![Cumulative absolute autocorrelations](SFEacfar1_sums.png)](SFEacfar1_sums.pdf)
+
+
 ## SFE6 · Chapter 14
 
 AR(1) and power-law autocorrelations with identical lag-one values. The simulation also compares AR coefficients of 0.9 and −0.9.

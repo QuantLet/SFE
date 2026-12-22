@@ -4,6 +4,17 @@
 </a>
 </div>
 
+## SFE6 · Long memory, slides 7–8
+
+Compare exact autocorrelations and spectral densities of ARFIMA(0, d, 0) processes for d = 0.2 and 0.4 with unit innovation variance.
+
+Run [SFEarfima_memory.py](SFEarfima_memory.py) with `python3 SFEarfima_memory.py` in this folder. NumPy and Matplotlib are required. Each transparent PNG below links to its vector PDF.
+
+[![Autocorrelation decay](SFEarfima_acf.png)](SFEarfima_acf.pdf)
+
+[![Spectral density](SFEarfima_spectrum.png)](SFEarfima_spectrum.pdf)
+
+
 ```
 Name of QuantLet: SFEarfima
 

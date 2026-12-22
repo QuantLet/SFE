@@ -25,3 +25,7 @@ Example:
 Description[SFE6]: AR(1) and power-law autocorrelations with identical lag-one values. The simulation also compares AR coefficients of 0.9 and −0.9.
 Python[SFE6]: SFEacfar1.py
 Updated[SFE6]: 2026-12-22
+
+Description[SFE6LongMemory]: Compare cumulative absolute autocorrelations for an AR(1) process and a power law with the same lag-one correlation.
+Python[SFE6LongMemory]: SFEacfar1_sums.py
+Updated[SFE6LongMemory]: 2026-12-22
