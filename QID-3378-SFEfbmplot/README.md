@@ -33,3 +33,13 @@ Run [SFEfbmplot_scaling.py](SFEfbmplot_scaling.py) with `python3 SFEfbmplot_scal
 [![Self-similarity](SFEfbmplot_scaling.png)](SFEfbmplot_scaling.pdf)
 
 [![Fractional Brownian motion paths](SFEfbmplot_paths.png)](SFEfbmplot_paths.pdf)
+
+## SFE6 · Fractional Brownian covariance
+
+Plot the covariance with the level at time 1 and rescale the first quarter of the two paths from SFEfbmplot_scaling.py. Both scripts use identical standard normal draws. The rescaled process has the same law as the original.
+
+Run [SFEfbmplot_zoom.py](SFEfbmplot_zoom.py) with `python3 SFEfbmplot_zoom.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Fractional Brownian covariance](SFEfbmplot_covariance.png)](SFEfbmplot_covariance.pdf)
+
+[![Rescaling the first quarter](SFEfbmplot_zoom.png)](SFEfbmplot_zoom.pdf)

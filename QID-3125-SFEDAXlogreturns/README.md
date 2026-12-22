@@ -49,3 +49,11 @@ Daily DAX levels and 5,579 log returns from January 2005 through 21 December 202
 Run [`SFEDAXlogreturns_2005.py`](SFEDAXlogreturns_2005.py) with Python 3, NumPy and Matplotlib. The script reads a fixed Yahoo Finance ^GDAXI snapshot or accepts a local date,value CSV as its first argument. Select the transparent PNG below for the vector PDF.
 
 [![DAX since 2005](SFEDAXlogreturns_2005.png)](SFEDAXlogreturns_2005.pdf)
+
+## SFE6 · Hurst project with absolute DAX returns
+
+Estimate H from the log variance of nonoverlapping block averages of absolute DAX log returns versus log block length. Use 1, 2, 4, 8, 16, 32 and 64 trading days, discarding incomplete final blocks. Compare the observed series with the pointwise median of 500 random permutations. The slope estimates are descriptive and cannot establish long memory on their own. The script reads the fixed Yahoo Finance ^GDAXI snapshot for 3 January 2005 through 21 December 2026 or accepts a local date,value CSV as its first argument.
+
+Run [SFEDAXlogreturns_hurst.py](SFEDAXlogreturns_hurst.py) with `python3 SFEDAXlogreturns_hurst.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Hurst project with absolute DAX returns](SFEDAXlogreturns_hurst.png)](SFEDAXlogreturns_hurst.pdf)

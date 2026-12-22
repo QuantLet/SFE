@@ -9,3 +9,7 @@ Submitted: Thu, July 16 2015 by quantomas
 Description[SFE6Hurst]: Compare fractional Brownian motion densities before and after dividing the process by t^H. Simulate paths for H = 0.2 and 0.8 using Cholesky factors of the exact increment covariance matrices and the same Gaussian innovations.
 Python[SFE6Hurst]: SFEfbmplot_scaling.py
 Updated[SFE6Hurst]: 2026-12-22
+
+Description[SFE6Scaling]: Plot the covariance with the level at time 1 and rescale the first quarter of the two paths from SFEfbmplot_scaling.py. Both scripts use identical standard normal draws. The rescaled process has the same law as the original.
+Python[SFE6Scaling]: SFEfbmplot_zoom.py
+Updated[SFE6Scaling]: 2026-12-22

@@ -25,3 +25,7 @@ Updated[SFE6]: 2026-12-22
 Description[SFE6DAXView]: Daily DAX levels and 5,579 log returns from January 2005 through 21 December 2026. Red marks the 43 absolute returns above 5%.
 Python[SFE6DAXView]: SFEDAXlogreturns_2005.py
 Updated[SFE6DAXView]: 2026-12-22
+
+Description[SFE6Scaling]: Estimate H from the log variance of nonoverlapping block averages of absolute DAX log returns versus log block length. Use 1, 2, 4, 8, 16, 32 and 64 trading days, discarding incomplete final blocks. Compare the observed series with the pointwise median of 500 random permutations. The slope estimates are descriptive and cannot establish long memory on their own. The script reads the fixed Yahoo Finance ^GDAXI snapshot for 3 January 2005 through 21 December 2026 or accepts a local date,value CSV as its first argument.
+Python[SFE6Scaling]: SFEDAXlogreturns_hurst.py
+Updated[SFE6Scaling]: 2026-12-22

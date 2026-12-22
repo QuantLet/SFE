@@ -52,3 +52,13 @@ Plot the exact fractional Gaussian noise autocorrelation at lags 1–20 for H = 
 Run [SFEfgnacf_dependence.py](SFEfgnacf_dependence.py) with `python3 SFEfgnacf_dependence.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Increment correlations](SFEfgnacf_dependence.png)](SFEfgnacf_dependence.pdf)
+
+## SFE6 · Block variance and the Hurst exponent
+
+Compare the variance of block means for three Hurst exponents. Verify the power law by summing the exact increment correlations. Recover the first 128 unit-variance increments from each simulated fractional Brownian path.
+
+Run [SFEfgnacf_blocks.py](SFEfgnacf_blocks.py) with `python3 SFEfgnacf_blocks.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Block variance and the Hurst exponent](SFEfgnacf_blocks.png)](SFEfgnacf_blocks.pdf)
+
+[![Fractional Gaussian increments](SFEfgnacf_increments.png)](SFEfgnacf_increments.pdf)
