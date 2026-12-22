@@ -39,3 +39,10 @@ Code warning:
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1139-SFEarfima/SFEarfima-1.png" alt="Image" />
 </div>
 
+## SFE6 · Autocorrelations and shock responses
+
+Compare the exact autocorrelations and unit shock responses of ARFIMA(0, 0.3, 0) on logarithmic axes. Check both large-lag approximations at lag 1000.
+
+Run [SFEarfima_decay.py](SFEarfima_decay.py) with `python3 SFEarfima_decay.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Autocorrelations and shock responses](SFEarfima_decay.png)](SFEarfima_decay.pdf)

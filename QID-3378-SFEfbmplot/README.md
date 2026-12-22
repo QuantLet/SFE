@@ -24,3 +24,12 @@ Submitted: Thu, July 16 2015 by quantomas
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-3378-SFEfbmplot/SFEfbmplot-1.png" alt="Image" />
 </div>
 
+## SFE6 · Self-similarity
+
+Compare fractional Brownian motion densities before and after dividing the process by t^H. Simulate paths for H = 0.2 and 0.8 using Cholesky factors of the exact increment covariance matrices and the same Gaussian innovations.
+
+Run [SFEfbmplot_scaling.py](SFEfbmplot_scaling.py) with `python3 SFEfbmplot_scaling.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Self-similarity](SFEfbmplot_scaling.png)](SFEfbmplot_scaling.pdf)
+
+[![Fractional Brownian motion paths](SFEfbmplot_paths.png)](SFEfbmplot_paths.pdf)

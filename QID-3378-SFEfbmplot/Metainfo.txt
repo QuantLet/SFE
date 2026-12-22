@@ -5,3 +5,7 @@ Keywords: brownian-motion, fractional-brownian-motion, graphical representation,
 See also: SFSbb, SFSbb
 Author: Piotr Majer
 Submitted: Thu, July 16 2015 by quantomas
+
+Description[SFE6Hurst]: Compare fractional Brownian motion densities before and after dividing the process by t^H. Simulate paths for H = 0.2 and 0.8 using Cholesky factors of the exact increment covariance matrices and the same Gaussian innovations.
+Python[SFE6Hurst]: SFEfbmplot_scaling.py
+Updated[SFE6Hurst]: 2026-12-22

@@ -45,3 +45,10 @@ For $H = 0.2$, successive increments tend to reverse direction. For $H = 0.8$, t
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1137-SFEfgnacf/SFEfgnacf-1.png" alt="Original R simulation and sample autocorrelations" />
 </div>
 
+## SFE6 · Increment correlations
+
+Plot the exact fractional Gaussian noise autocorrelation at lags 1–20 for H = 0.2, 0.5 and 0.8. Check the sign in each regime.
+
+Run [SFEfgnacf_dependence.py](SFEfgnacf_dependence.py) with `python3 SFEfgnacf_dependence.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Increment correlations](SFEfgnacf_dependence.png)](SFEfgnacf_dependence.pdf)

@@ -45,3 +45,10 @@ Example: ‚Plot two examples with n1=1000, n2=1000, d1=0.4, d2=-04  p = q = 1, 
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-2495-SFE_arfima/SFE_arfima_sas.png" alt="Image" />
 </div>
 
+## SFE6 · Shock persistence
+
+Compare impulse responses for five orders of integration from −0.3 to 1. The random walk retains the entire shock, whereas the nonstationary process with d = 0.7 eventually loses it.
+
+Run [SFE_arfima_regimes.py](SFE_arfima_regimes.py) with `python3 SFE_arfima_regimes.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Shock persistence](SFE_arfima_regimes.png)](SFE_arfima_regimes.pdf)

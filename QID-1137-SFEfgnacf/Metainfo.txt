@@ -17,3 +17,7 @@ Submitted: Fri, June 13 2014 by Philipp Gschoepf
 Submitted[Python]: Mon, December 14 2026
 
 Example: 'Run SFEfgnacf.py with NumPy and Matplotlib to compare the sample and theoretical autocorrelations of fractional Gaussian noise for H = 0.2 and H = 0.8.'
+
+Description[SFE6Hurst]: Plot the exact fractional Gaussian noise autocorrelation at lags 1–20 for H = 0.2, 0.5 and 0.8. Check the sign in each regime.
+Python[SFE6Hurst]: SFEfgnacf_dependence.py
+Updated[SFE6Hurst]: 2026-12-22

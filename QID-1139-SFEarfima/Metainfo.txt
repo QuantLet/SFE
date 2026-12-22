@@ -19,3 +19,7 @@ Code warning:
 Description[SFE6LongMemory]: Compare exact autocorrelations and spectral densities of ARFIMA(0, d, 0) processes for d = 0.2 and 0.4 with unit innovation variance.
 Python[SFE6LongMemory]: SFEarfima_memory.py
 Updated[SFE6LongMemory]: 2026-12-22
+
+Description[SFE6Hurst]: Compare the exact autocorrelations and unit shock responses of ARFIMA(0, 0.3, 0) on logarithmic axes. Check both large-lag approximations at lag 1000.
+Python[SFE6Hurst]: SFEarfima_decay.py
+Updated[SFE6Hurst]: 2026-12-22

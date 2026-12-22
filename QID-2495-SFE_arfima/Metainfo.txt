@@ -21,3 +21,7 @@ Example: ‚Plot two examples with n1=1000, n2=1000, d1=0.4, d2=-04  p = q = 1, 
 Description[SFE6LongMemory]: Compute fractional differencing coefficients for d = 0.4 and impulse responses for d = 0.2 and 0.4. Check that the filters invert each other through lag 50.
 Python[SFE6LongMemory]: SFE_arfima_filters.py
 Updated[SFE6LongMemory]: 2026-12-22
+
+Description[SFE6Hurst]: Compare impulse responses for five orders of integration from −0.3 to 1. The random walk retains the entire shock, whereas the nonstationary process with d = 0.7 eventually loses it.
+Python[SFE6Hurst]: SFE_arfima_regimes.py
+Updated[SFE6Hurst]: 2026-12-22
