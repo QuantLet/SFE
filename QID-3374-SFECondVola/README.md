@@ -61,3 +61,12 @@ Datafiles:
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-3374-SFECondVola/SFECondVola_m.png" alt="Image" />
 </div>
 
+## SFE6 · Conditional volatility forecasts
+
+Plot all eight archived forecast series on their original observation indices, including the full Bayer peak. There are 1,715 paired observations for the FTSE 100 and 1,770 per stock. FIAPARCH is blue and HYGARCH is red. Correlations measure agreement. Accuracy requires a realized target.
+
+Run [`SFECondVola_compare.py`](SFECondVola_compare.py) with `python3 SFECondVola_compare.py` in this folder using NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Archived forecasts, FIAPARCH in blue and HYGARCH in red](SFECondVola_paths.png)](SFECondVola_paths.pdf)
+
+[![Pearson correlation of paired forecasts](SFECondVola_agreement.png)](SFECondVola_agreement.pdf)

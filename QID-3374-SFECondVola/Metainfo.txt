@@ -43,3 +43,7 @@ Datafiles:
 - ConVola(HYGARCH)ftse.txt
 - ConVola(HYGARCH)siemens.txt
 - ConVola(HYGARCH)vw.txt
+
+Description[SFE6]: 'Plot all eight archived forecast series on their original observation indices, including the full Bayer peak. There are 1,715 paired observations for the FTSE 100 and 1,770 per stock. FIAPARCH is blue and HYGARCH is red. Correlations measure agreement. Accuracy requires a realized target.'
+Python[SFE6]: SFECondVola_compare.py
+Updated[SFE6]: 2026-12-23
