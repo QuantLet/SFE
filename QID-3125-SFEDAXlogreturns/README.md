@@ -65,3 +65,11 @@ The rescaled variance test of Giraitis et al. (2003), https://doi.org/10.1016/S0
 Run [SFEDAXlogreturns_vs.py](SFEDAXlogreturns_vs.py) with `python3 SFEDAXlogreturns_vs.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Rescaled variance of DAX returns](SFEDAXlogreturns_vs.png)](SFEDAXlogreturns_vs.pdf)
+
+## SFE6 · Persistence in DAX return magnitudes
+
+Compare the first 100 autocorrelations of DAX returns and absolute returns. A persistent magnitude series motivates models of conditional volatility. This plot alone cannot identify a particular model. The sample contains 5,579 daily log returns from January 2005 through 21 December 2026. The script reads a pinned Yahoo Finance mirror or accepts the local CSV path as its first argument.
+
+Run [SFEDAXlogreturns_memory.py](SFEDAXlogreturns_memory.py) with `python3 SFEDAXlogreturns_memory.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Persistence in DAX return magnitudes](SFEDAXlogreturns_memory.png)](SFEDAXlogreturns_memory.pdf)

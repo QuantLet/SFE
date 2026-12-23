@@ -66,3 +66,11 @@ Run [SFEarfima_ML.py](SFEarfima_ML.py) with `python3 SFEarfima_ML.py` in this di
 [![Time and frequency domains](SFEarfima_domains.png)](SFEarfima_domains.pdf)
 
 [![Exact Gaussian likelihood](SFEarfima_likelihood.png)](SFEarfima_likelihood.pdf)
+
+## SFE6 · ARFIMA shock responses
+
+Compare the impulse responses of AR(1) and ARFIMA(1, 0.3, 0) at horizons 5 to 100. Both use an AR coefficient of 0.6. Convolution of the AR coefficients with the fractional integration weights gives the response. A recurrence checks the calculation.
+
+Run [SFEarfima_response.py](SFEarfima_response.py) with `python3 SFEarfima_response.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![ARFIMA shock responses](SFEarfima_response.png)](SFEarfima_response.pdf)

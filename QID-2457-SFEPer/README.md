@@ -47,3 +47,15 @@ Run [SFEPer_DAX.py](SFEPer_DAX.py) with `python3 SFEPer_DAX.py` in this director
 [![Log-periodogram regression](SFEPer_regression.png)](SFEPer_regression.pdf)
 
 [![Bandwidth and trimming](SFEPer_bandwidth.png)](SFEPer_bandwidth.pdf)
+
+## SFE6 · Local Whittle estimation
+
+Fit a power law to the first 74 periodogram ordinates of absolute DAX returns, then minimize the local Whittle objective for signed and absolute returns. The respective estimates are −0.121 and 0.448. The third figure varies the bandwidth. The pointwise 95% normal reference intervals use the asymptotic variance from Robinson (1995), Gaussian semiparametric estimation of long range dependence. They do not account for approximation bias or simultaneous comparisons. The sample contains 5,579 daily log returns from January 2005 through 21 December 2026. The script reads a pinned Yahoo Finance mirror or accepts the local CSV path as its first argument.
+
+Run [SFEPer_Whittle.py](SFEPer_Whittle.py) with `python3 SFEPer_Whittle.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Local Whittle estimation](SFEPer_LW_spectrum.png)](SFEPer_LW_spectrum.pdf)
+
+[![Profile objective](SFEPer_LW_profile.png)](SFEPer_LW_profile.pdf)
+
+[![Bandwidth and uncertainty](SFEPer_LW_bandwidth.png)](SFEPer_LW_bandwidth.pdf)

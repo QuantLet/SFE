@@ -31,3 +31,7 @@ Updated[SFE6Detection]: 2026-12-22
 Description[SFE6Estimation]: Compare the autocorrelation and spectral density of ARFIMA(0, d, 0) for two values of d. Then estimate d from 256 simulated Gaussian observations with d = 0.35 and known zero mean. The exact likelihood uses a Cholesky factorization and profiles out the marginal variance. A direct Gaussian calculation checks the result. See Sowell (1992), https://doi.org/10.1016/0304-4076(92)90084-5.
 Python[SFE6Estimation]: SFEarfima_ML.py
 Updated[SFE6Estimation]: 2026-12-23
+
+Description[SFE6Persistence]: Compare the impulse responses of AR(1) and ARFIMA(1, 0.3, 0) at horizons 5 to 100. Both use an AR coefficient of 0.6. Convolution of the AR coefficients with the fractional integration weights gives the response. A recurrence checks the calculation.
+Python[SFE6Persistence]: SFEarfima_response.py
+Updated[SFE6Persistence]: 2026-12-23
