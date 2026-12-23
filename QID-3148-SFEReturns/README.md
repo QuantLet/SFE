@@ -43,3 +43,31 @@ Datafiles[m]: FTSE_DAX.dat
 Datafiles[py]: sfm_pri.dat
 
 ```
+
+## SFE6 · Returns and squared returns
+
+The SFE6 example covers January 1990 through May 2012. Figures 89–90 give approximate daily return ranges in percent digitized over 100 equal intervals of chart width. Figures 91–92 give approximate squared-return autocorrelations rounded to 0.01. The source markers limit precision. These are visual summaries only. The ADF, KPSS and Tables 60–64 results are transcribed independently from the slides. No daily observations were reconstructed. Ljung–Box values of 0.00 reflect rounding. Double stars denote reported significance at 5% in GSP and GPH. Table 63 contains negative raw-return entries incompatible with a variance ratio. The CSV preserves these entries for review and the plot excludes them. The Lobato–Robinson plot uses two-sided 5% thresholds and negative scores favor positive memory under the chapter’s sign convention.
+
+Run [SFEReturns_memory.py](SFEReturns_memory.py) with `python3 SFEReturns_memory.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[SFEReturns_ranges.csv](SFEReturns_ranges.csv) · [SFEReturns_squared_acf.csv](SFEReturns_squared_acf.csv) · [SFEReturns_diagnostics.csv](SFEReturns_diagnostics.csv)
+
+[![Returns and squared returns](SFEReturns_indices.png)](SFEReturns_indices.pdf)
+
+[![Stock return ranges](SFEReturns_stocks.png)](SFEReturns_stocks.pdf)
+
+[![Squared index return correlations](SFEReturns_acf_indices.png)](SFEReturns_acf_indices.pdf)
+
+[![Squared stock return correlations](SFEReturns_acf_stocks.png)](SFEReturns_acf_stocks.pdf)
+
+[![Ljung–Box p-values](SFEReturns_LB.png)](SFEReturns_LB.pdf)
+
+[![Local Whittle estimates](SFEReturns_GSP.png)](SFEReturns_GSP.pdf)
+
+[![GPH estimates](SFEReturns_GPH.png)](SFEReturns_GPH.pdf)
+
+[![Rescaled variance](SFEReturns_VS.png)](SFEReturns_VS.pdf)
+
+[![Lobato–Robinson scores](SFEReturns_LR.png)](SFEReturns_LR.pdf)
+
+[![Bandwidth comparison](SFEReturns_summary.png)](SFEReturns_summary.pdf)

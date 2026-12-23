@@ -12,3 +12,8 @@ Python[SFE6]: SFErealizedTests.py
 Updated[SFE6]: 2026-12-23
 Description[Memory]: 'Reproduce the realized volatility correlograms and bandwidth comparisons from Figures 87–88 and Tables 56–58 of the Long Memory lecture. ACF coefficients are digitized approximations. The numeric tables reproduce the reported values.'
 Python[Memory]: SFErealizedTests_memory.py
+
+Description[SFE6Closing]: Table 59 reports Lobato–Robinson scores for realized volatility. All four fall below the lower critical value of −1.96 for a two-sided 5% test. Under the chapter’s sign convention, negative scores favor positive memory.
+Python[SFE6Closing]: SFErealizedTests_LR.py
+Datafiles[SFE6Closing]: SFErealizedTests_LR.csv
+Updated[SFE6Closing]: 2026-12-23

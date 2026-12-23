@@ -31,3 +31,13 @@ The [estimates and test statistics](SFErealizedTests_memory.csv) reproduce the p
 [![GPH estimates](SFErealizedTests_GPH.png)](SFErealizedTests_GPH.pdf)
 
 [![Rescaled variance tests](SFErealizedTests_VS.png)](SFErealizedTests_VS.pdf)
+
+## SFE6 · Realized volatility and the Lobato–Robinson test
+
+Table 59 reports Lobato–Robinson scores for realized volatility. All four fall below the lower critical value of −1.96 for a two-sided 5% test. Under the chapter’s sign convention, negative scores favor positive memory.
+
+Run [SFErealizedTests_LR.py](SFErealizedTests_LR.py) with `python3 SFErealizedTests_LR.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[SFErealizedTests_LR.csv](SFErealizedTests_LR.csv)
+
+[![Realized volatility and the Lobato–Robinson test](SFErealizedTests_LR.png)](SFErealizedTests_LR.pdf)
