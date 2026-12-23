@@ -2,8 +2,13 @@ Name of QuantLet: SFErealizedTests
 Published in: Statistics of Financial Markets
 Description: 'Compare the reported ADF and KPSS statistics for daily realized kernel estimates from 2006–2009. The CSV transcribes the statistics and critical values in Figures 85 and 86 of the Long Memory lecture. The plots reproduce those comparisons from the reported values. No transaction data or re-estimated statistics are included.'
 Keywords: realized volatility, time series, stationarity, ADF, KPSS, long memory
-Datafiles: SFErealizedTests.csv
+Datafiles:
+- SFErealizedTests.csv
+- SFErealizedTests_acf.csv
+- SFErealizedTests_memory.csv
 Author: Wolfgang Karl Härdle
 Submitted: 2026-12-23
 Python[SFE6]: SFErealizedTests.py
 Updated[SFE6]: 2026-12-23
+Description[Memory]: 'Reproduce the realized volatility correlograms and bandwidth comparisons from Figures 87–88 and Tables 56–58 of the Long Memory lecture. ACF coefficients are digitized approximations. The numeric tables reproduce the reported values.'
+Python[Memory]: SFErealizedTests_memory.py

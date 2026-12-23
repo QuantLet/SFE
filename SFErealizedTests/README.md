@@ -13,3 +13,21 @@ Run [`SFErealizedTests.py`](SFErealizedTests.py) with `python3 SFErealizedTests.
 [![Google and Johnson & Johnson](SFErealizedTests_GOOG_JNJ.png)](SFErealizedTests_GOOG_JNJ.pdf)
 
 [![AIG and Goldman Sachs](SFErealizedTests_AIG_GS.png)](SFErealizedTests_AIG_GS.pdf)
+
+## SFE6 · Persistence in daily realized volatility
+
+Reproduce the realized volatility correlograms and bandwidth comparisons from Figures 87–88 and Tables 56–58 of the Long Memory lecture. Run [SFErealizedTests_memory.py](SFErealizedTests_memory.py) with `python3 SFErealizedTests_memory.py` in this directory using NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+The [ACF coefficients](SFErealizedTests_acf.csv) are approximate. We digitized the marker centers at lags 0 to 80 using the zero and unit levels on the original axes. Three decimals preserve the plot resolution. The script calculates approximate cumulative Ljung–Box statistics from these coefficients for 1,003 observations. It rounds the results to hundreds for display. This resolves inconsistencies in Figure 88, where the reported Q decreases with lag. The red dashed lines show pointwise 95% white noise bounds.
+
+The [estimates and test statistics](SFErealizedTests_memory.csv) reproduce the published slide values, without fitting models to transaction data. Tables 56 and 57 report rejection of zero memory at 1% for all estimates. The GPH cutoff is 0.01. The red line marks the covariance stationarity boundary of 0.5 for fractional integration. In Table 58 red marks failure to reject short memory at 5% using 0.1869 as the critical value.
+
+[![Realized volatility ACF for Google and Johnson & Johnson](SFErealizedTests_acf_GOOG_JNJ.png)](SFErealizedTests_acf_GOOG_JNJ.pdf)
+
+[![Realized volatility ACF for AIG and Goldman Sachs](SFErealizedTests_acf_AIG_GS.png)](SFErealizedTests_acf_AIG_GS.pdf)
+
+[![Local Whittle estimates](SFErealizedTests_GSP.png)](SFErealizedTests_GSP.pdf)
+
+[![GPH estimates](SFErealizedTests_GPH.png)](SFErealizedTests_GPH.pdf)
+
+[![Rescaled variance tests](SFErealizedTests_VS.png)](SFErealizedTests_VS.pdf)
