@@ -59,3 +59,15 @@ Run [SFEPer_Whittle.py](SFEPer_Whittle.py) with `python3 SFEPer_Whittle.py` in t
 [![Profile objective](SFEPer_LW_profile.png)](SFEPer_LW_profile.pdf)
 
 [![Bandwidth and uncertainty](SFEPer_LW_bandwidth.png)](SFEPer_LW_bandwidth.pdf)
+
+## SFE6 · Estimates of the memory parameter
+
+Estimate d by GPH and local Whittle (GSP) for absolute and squared returns. Red in Table 55 marks estimates at or above 0.5. The project compares pointwise normal tests at m = 40 for absolute (blue) and squared (red) returns. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+
+Run [SFEPer_inference.py](SFEPer_inference.py) with `python3 SFEPer_inference.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[All 48 estimates, asymptotic standard errors and pointwise two-sided p-values](SFEPer_inference.csv)
+
+[![Estimates of the memory parameter](SFEPer_estimates.png)](SFEPer_estimates.pdf)
+
+[![Testing zero memory](SFEPer_project.png)](SFEPer_project.pdf)

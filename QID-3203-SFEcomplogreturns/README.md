@@ -60,3 +60,11 @@ Compare the 95th percentile of absolute daily log returns in percent across the 
 Run [SFEcomplogreturns_SFE6.py](SFEcomplogreturns_SFE6.py) with `python3 SFEcomplogreturns_SFE6.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Absolute daily log returns in 2004–2014](SFEcomplogreturns_SFE6.png)](SFEcomplogreturns_SFE6.pdf)
+
+## SFE6 · Daily log returns
+
+Plot daily percentage log returns on common axes for the FTSE 100, Bayer, Siemens and Volkswagen. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+
+Run [SFEcomplogreturns_paths.py](SFEcomplogreturns_paths.py) with `python3 SFEcomplogreturns_paths.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Daily log returns](SFEcomplogreturns_paths.png)](SFEcomplogreturns_paths.pdf)

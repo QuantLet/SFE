@@ -31,3 +31,7 @@ Datafiles:
 Description[SFE6Volatility]: Compare the 95th percentile of absolute daily log returns in percent across the FTSE 100, Bayer, Siemens and Volkswagen. This edition uses 2,609 common observations from 7 May 2004 through 7 May 2014, giving 2,608 returns per series. The script reads the SFEclose data or accepts a local CSV path. It retains all rows in the source calendar. The original 2000–2006 example remains available above.
 Python[SFE6Volatility]: SFEcomplogreturns_SFE6.py
 Updated[SFE6Volatility]: 2026-12-23
+
+Description[SFE6Empirical]: Plot daily percentage log returns on common axes for the FTSE 100, Bayer, Siemens and Volkswagen. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+Python[SFE6Empirical]: SFEcomplogreturns_paths.py
+Updated[SFE6Empirical]: 2026-12-23

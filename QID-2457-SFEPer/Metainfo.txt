@@ -23,3 +23,7 @@ Updated[SFE6Estimation]: 2026-12-23
 Description[SFE6Persistence]: Fit a power law to the first 74 periodogram ordinates of absolute DAX returns, then minimize the local Whittle objective for signed and absolute returns. The respective estimates are −0.121 and 0.448. The third figure varies the bandwidth. The pointwise 95% normal reference intervals use the asymptotic variance from Robinson (1995), Gaussian semiparametric estimation of long range dependence. They do not account for approximation bias or simultaneous comparisons. The sample contains 5,579 daily log returns from January 2005 through 21 December 2026. The script reads a pinned Yahoo Finance mirror or accepts the local CSV path as its first argument.
 Python[SFE6Persistence]: SFEPer_Whittle.py
 Updated[SFE6Persistence]: 2026-12-23
+
+Description[SFE6Empirical]: Estimate d by GPH and local Whittle (GSP) for absolute and squared returns. Red in Table 55 marks estimates at or above 0.5. The project compares pointwise normal tests at m = 40 for absolute (blue) and squared (red) returns. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+Python[SFE6Empirical]: SFEPer_inference.py
+Updated[SFE6Empirical]: 2026-12-23

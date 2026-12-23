@@ -26,3 +26,7 @@ Datafiles:
 - SIEMENSlevel(03.01.00-30.10.06).txt
 - VWlevel(03.01.00-30.10.06).txt
 Output: 'Descriptive statistics table with standard deviations, minimum and maximum values, skewness, kurtosis, Box-Pierce test (Ljung) statistics.'
+
+Description[SFE6Empirical]: Compute descriptive statistics, the Box–Pierce statistic for squared standardized returns and the V/S test at five Bartlett bandwidths. Red in Table 54 marks failure to reject short memory at 5%. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+Python[SFE6Empirical]: SFEfdescStat_diagnostics.py
+Updated[SFE6Empirical]: 2026-12-23

@@ -43,3 +43,13 @@ Datafiles:
 Output: Descriptive statistics table with standard deviations, minimum and maximum values, skewness, kurtosis, Box-Pierce test (Ljung) statistics.
 
 ```
+
+## SFE6 · Return diagnostics
+
+Compute descriptive statistics, the Box–Pierce statistic for squared standardized returns and the V/S test at five Bartlett bandwidths. Red in Table 54 marks failure to reject short memory at 5%. The common SFEclose sample provides 2,608 daily returns per series from closing prices spanning 7 May 2004 through 7 May 2014. The script reads the pinned SFEclose CSV or accepts its local path as the first argument.
+
+Run [SFEfdescStat_diagnostics.py](SFEfdescStat_diagnostics.py) with `python3 SFEfdescStat_diagnostics.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Return diagnostics](SFEfdescStat_statistics.png)](SFEfdescStat_statistics.pdf)
+
+[![Rescaled variance tests](SFEfdescStat_rescaled.png)](SFEfdescStat_rescaled.pdf)
