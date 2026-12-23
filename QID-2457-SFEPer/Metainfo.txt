@@ -15,3 +15,7 @@ Submitted: Mon, May 09 2016 by Christoph Schult
 Input: Data for the Southern Oscillation Index from the package astsa.
 
 Output: 'Two plots for the acf and pacf of the Southern Oscillation Index. Furthermore one plot for the time and one for the frequency domain of the SOI.'
+
+Description[SFE6Estimation]: The signed Lobato–Robinson (1998) test and Geweke–Porter-Hudak (1983) regressions use 5,579 daily DAX log returns from January 2005 through 21 December 2026. At m = 74 the estimated memory parameter is −0.119 for returns and 0.456 for absolute returns. The sensitivity plot compares five bandwidths with and without trimming the lowest five frequencies. The script reads a pinned Yahoo Finance mirror or accepts the local CSV path as its first argument.
+Python[SFE6Estimation]: SFEPer_DAX.py
+Updated[SFE6Estimation]: 2026-12-23

@@ -56,3 +56,13 @@ Run [SFEarfima_diagnostics.py](SFEarfima_diagnostics.py) with `python3 SFEarfima
 [![Persistence after a level shift](SFEarfima_shift.png)](SFEarfima_shift.pdf)
 
 [![Variance of changes by horizon](SFEarfima_horizon.png)](SFEarfima_horizon.pdf)
+
+## SFE6 · Time and frequency domains
+
+Compare the autocorrelation and spectral density of ARFIMA(0, d, 0) for two values of d. Then estimate d from 256 simulated Gaussian observations with d = 0.35 and known zero mean. The exact likelihood uses a Cholesky factorization and profiles out the marginal variance. A direct Gaussian calculation checks the result. See Sowell (1992), https://doi.org/10.1016/0304-4076(92)90084-5.
+
+Run [SFEarfima_ML.py](SFEarfima_ML.py) with `python3 SFEarfima_ML.py` in this directory. The script uses NumPy, SciPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Time and frequency domains](SFEarfima_domains.png)](SFEarfima_domains.pdf)
+
+[![Exact Gaussian likelihood](SFEarfima_likelihood.png)](SFEarfima_likelihood.pdf)

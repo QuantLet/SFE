@@ -27,3 +27,7 @@ Updated[SFE6Hurst]: 2026-12-22
 Description[SFE6Detection]: A shift in the mean induces apparent persistence in independent noise. Compare the sample ACF before and after removing local means. The second figure contrasts the variance of changes over increasing horizons for a random walk and ARFIMA(0, 0.4, 0).
 Python[SFE6Detection]: SFEarfima_diagnostics.py
 Updated[SFE6Detection]: 2026-12-22
+
+Description[SFE6Estimation]: Compare the autocorrelation and spectral density of ARFIMA(0, d, 0) for two values of d. Then estimate d from 256 simulated Gaussian observations with d = 0.35 and known zero mean. The exact likelihood uses a Cholesky factorization and profiles out the marginal variance. A direct Gaussian calculation checks the result. See Sowell (1992), https://doi.org/10.1016/0304-4076(92)90084-5.
+Python[SFE6Estimation]: SFEarfima_ML.py
+Updated[SFE6Estimation]: 2026-12-23

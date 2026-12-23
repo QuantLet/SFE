@@ -36,3 +36,14 @@ Output: Two plots for the acf and pacf of the Southern Oscillation Index. Furthe
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-2457-SFEPer/TimeDomain.png" alt="Image" />
 </div>
 
+## SFE6 · Testing short memory in DAX returns
+
+The signed Lobato–Robinson (1998) test and Geweke–Porter-Hudak (1983) regressions use 5,579 daily DAX log returns from January 2005 through 21 December 2026. At m = 74 the estimated memory parameter is −0.119 for returns and 0.456 for absolute returns. The sensitivity plot compares five bandwidths with and without trimming the lowest five frequencies. The script reads a pinned Yahoo Finance mirror or accepts the local CSV path as its first argument.
+
+Run [SFEPer_DAX.py](SFEPer_DAX.py) with `python3 SFEPer_DAX.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Testing short memory in DAX returns](SFEPer_test.png)](SFEPer_test.pdf)
+
+[![Log-periodogram regression](SFEPer_regression.png)](SFEPer_regression.pdf)
+
+[![Bandwidth and trimming](SFEPer_bandwidth.png)](SFEPer_bandwidth.pdf)
