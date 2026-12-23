@@ -68,3 +68,7 @@ Plot daily percentage log returns on common axes for the FTSE 100, Bayer, Siemen
 Run [SFEcomplogreturns_paths.py](SFEcomplogreturns_paths.py) with `python3 SFEcomplogreturns_paths.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Daily log returns](SFEcomplogreturns_paths.png)](SFEcomplogreturns_paths.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

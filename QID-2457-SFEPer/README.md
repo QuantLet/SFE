@@ -71,3 +71,7 @@ Run [SFEPer_inference.py](SFEPer_inference.py) with `python3 SFEPer_inference.py
 [![Estimates of the memory parameter](SFEPer_estimates.png)](SFEPer_estimates.pdf)
 
 [![Testing zero memory](SFEPer_project.png)](SFEPer_project.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

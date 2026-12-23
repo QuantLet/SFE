@@ -71,3 +71,7 @@ Run [SFEReturns_memory.py](SFEReturns_memory.py) with `python3 SFEReturns_memory
 [![Lobato–Robinson scores](SFEReturns_LR.png)](SFEReturns_LR.pdf)
 
 [![Bandwidth comparison](SFEReturns_summary.png)](SFEReturns_summary.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

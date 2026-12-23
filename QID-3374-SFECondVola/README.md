@@ -70,3 +70,7 @@ Run [`SFECondVola_compare.py`](SFECondVola_compare.py) with `python3 SFECondVola
 [![Archived forecasts, FIAPARCH in blue and HYGARCH in red](SFECondVola_paths.png)](SFECondVola_paths.pdf)
 
 [![Pearson correlation of paired forecasts](SFECondVola_agreement.png)](SFECondVola_agreement.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

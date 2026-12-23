@@ -41,3 +41,7 @@ Run [SFErealizedTests_LR.py](SFErealizedTests_LR.py) with `python3 SFErealizedTe
 [SFErealizedTests_LR.csv](SFErealizedTests_LR.csv)
 
 [![Realized volatility and the Lobato–Robinson test](SFErealizedTests_LR.png)](SFErealizedTests_LR.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

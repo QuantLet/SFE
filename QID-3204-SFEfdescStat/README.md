@@ -53,3 +53,7 @@ Run [SFEfdescStat_diagnostics.py](SFEfdescStat_diagnostics.py) with `python3 SFE
 [![Return diagnostics](SFEfdescStat_statistics.png)](SFEfdescStat_statistics.pdf)
 
 [![Rescaled variance tests](SFEfdescStat_rescaled.png)](SFEfdescStat_rescaled.pdf)
+
+## SFE6 · Revised market application, 23 December 2026
+
+[Four-market code, results and graphics](../SFE_long_memory) for Chapter 14, slides 47–73, supersede the historical application for these slides. The earlier files above remain available for replication.

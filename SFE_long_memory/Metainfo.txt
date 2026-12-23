@@ -1,0 +1,7 @@
+Name of Quantlet: SFE_long_memory
+Published in: Statistics of Financial Markets, sixth edition, Chapter 14
+Description: Compares long memory in daily returns, absolute returns, squared returns and five-session volatility for four equity indices from January 2005 through 21 December 2026.
+Keywords: long memory, local Whittle, GPH, rescaled variance, volatility, autocorrelation
+Author: Wolfgang Karl Härdle
+Submitted: 2026-12-23
+Datafiles: Four daily series downloaded at a pinned revision by SFE_long_memory.py
