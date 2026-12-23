@@ -17,3 +17,7 @@ Submitted[Python]: Thu, Aug 01 2019 by Justin Hellermann
 Description[SFE6Models]: Simulate GARCH(1,1) with coefficients 0.02, 0.12 and 0.86 and plot shocks with conditional bands of plus and minus two standard deviations. Compare variance forecast gaps for persistence 0.98 and 1. The final plot compares ARCH weights for FIGARCH(0,0.4,0) and GARCH(1,1) with alpha = 0.4 and beta = 0.55. The fractional weights decay as k raised to −1.4. See Baillie, Bollerslev and Mikkelsen (1996).
 Python[SFE6Models]: SFEtimegarch_memory.py
 Updated[SFE6Models]: 2026-12-23
+
+Description[SFE6Volatility]: The FIGARCH(1,d,1) example compares cumulative weights at d = 0.2 and 0.4 with phi = 0.4 and beta = 0.2. The APARCH and FIAPARCH examples use power 2 and asymmetry 1/3. A shock of −3 then contributes four times as much as +3. For HYGARCH, the GARCH and FIGARCH filters share the same lag polynomials and the mixture assigns each half the weight. The code checks the fractional coefficients against a recurrence. See Baillie, Bollerslev and Mikkelsen (1996), Tse (1998) and Davidson (2004).
+Python[SFE6Volatility]: SFEtimegarch_power.py
+Updated[SFE6Volatility]: 2026-12-23

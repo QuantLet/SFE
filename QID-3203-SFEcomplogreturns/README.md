@@ -53,3 +53,10 @@ Datafiles:
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-3203-SFEcomplogreturns/SFEcomplogreturns-1_m.png" alt="Image" />
 </div>
 
+## SFE6 · Absolute daily log returns in 2004–2014
+
+Compare the 95th percentile of absolute daily log returns in percent across the FTSE 100, Bayer, Siemens and Volkswagen. This edition uses 2,609 common observations from 7 May 2004 through 7 May 2014, giving 2,608 returns per series. The script reads the [SFEclose data](https://github.com/QuantLet/SFE/blob/bb766616df6f794a197532813199bae79a61fa0c/QID-2196-SFEclose/2004-2014_dax_ftse.csv) or accepts a local CSV path. It retains all rows in the source calendar. The original 2000–2006 example remains available above.
+
+Run [SFEcomplogreturns_SFE6.py](SFEcomplogreturns_SFE6.py) with `python3 SFEcomplogreturns_SFE6.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Absolute daily log returns in 2004–2014](SFEcomplogreturns_SFE6.png)](SFEcomplogreturns_SFE6.pdf)

@@ -43,3 +43,17 @@ Run [SFEtimegarch_memory.py](SFEtimegarch_memory.py) with `python3 SFEtimegarch_
 [![GARCH and IGARCH forecast gaps](SFEtimegarch_persistence.png)](SFEtimegarch_persistence.pdf)
 
 [![FIGARCH and GARCH weights](SFEtimegarch_tail.png)](SFEtimegarch_tail.pdf)
+
+## SFE6 · Cumulative FIGARCH weights
+
+The FIGARCH(1,d,1) example compares cumulative weights at d = 0.2 and 0.4 with phi = 0.4 and beta = 0.2. The APARCH and FIAPARCH examples use power 2 and asymmetry 1/3. A shock of −3 then contributes four times as much as +3. For HYGARCH, the GARCH and FIGARCH filters share the same lag polynomials and the mixture assigns each half the weight. The code checks the fractional coefficients against a recurrence. See Baillie, Bollerslev and Mikkelsen (1996), Tse (1998) and Davidson (2004).
+
+Run [SFEtimegarch_power.py](SFEtimegarch_power.py) with `python3 SFEtimegarch_power.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![Cumulative FIGARCH weights](SFEtimegarch_mass.png)](SFEtimegarch_mass.pdf)
+
+[![APARCH news curve](SFEtimegarch_news.png)](SFEtimegarch_news.pdf)
+
+[![FIAPARCH contributions](SFEtimegarch_asymmetry.png)](SFEtimegarch_asymmetry.pdf)
+
+[![HYGARCH mixture](SFEtimegarch_mixture.png)](SFEtimegarch_mixture.pdf)
