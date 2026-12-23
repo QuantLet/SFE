@@ -1,5 +1,25 @@
 # Long memory across four equity indices
 
+## Reproduce the Keynote graphics for SFE6 Chapter 14
+
+Run [SFE6_slides.py](SFE6_slides.py) from a checkout of this folder with the adjacent Python modules and [QuantLet logo](SFE6_QuantLet.png).
+
+```bash
+python3 SFE6_slides.py --verify
+```
+
+The script computes the plots and writes transparent PDF and PNG files in `SFE6_figures/`. Each PDF is the 900 × 640 point graphic layer, including its labels and footer. Keynote provides separate editable equations, bullets and slide titles. The standalone examples below have their own dimensions.
+
+**Reference PDFs by Keynote navigator number** (the cover is slide 1, hidden slides are skipped)
+
+[47](SFE6_reference/slide_47.pdf) · [48](SFE6_reference/slide_48.pdf) · [49](SFE6_reference/slide_49.pdf) · [50](SFE6_reference/slide_50.pdf) · [51](SFE6_reference/slide_51.pdf) · [52](SFE6_reference/slide_52.pdf) · [53](SFE6_reference/slide_53.pdf) · [54](SFE6_reference/slide_54.pdf) · [55](SFE6_reference/slide_55.pdf) · [56](SFE6_reference/slide_56.pdf) · [57](SFE6_reference/slide_57.pdf) · [58](SFE6_reference/slide_58.pdf) · [59](SFE6_reference/slide_59.pdf) · [60](SFE6_reference/slide_60.pdf) · [61](SFE6_reference/slide_61.pdf) · [62](SFE6_reference/slide_62.pdf) · [63](SFE6_reference/slide_63.pdf) · [64](SFE6_reference/slide_64.pdf) · [65](SFE6_reference/slide_65.pdf) · [66](SFE6_reference/slide_66.pdf) · [67](SFE6_reference/slide_67.pdf) · [68](SFE6_reference/slide_68.pdf) · [69](SFE6_reference/slide_69.pdf) · [70](SFE6_reference/slide_70.pdf) · [71](SFE6_reference/slide_71.pdf) · [72](SFE6_reference/slide_72.pdf) · [73](SFE6_reference/slide_73.pdf)
+
+The renderer recalculates the estimates and writes them to `SFE6_figures/estimates.csv`. The four frozen series and offline filenames are described below.
+
+The verification step compares SHA-256 digests with those of the PDFs embedded in the December 2026 four-market deck, excluding only the PDF creation date. It exits with an error on a difference. The reference files are for visual comparison and are never used as plot inputs.
+
+Tested on macOS with Helvetica Neue, Python 3.13.9, NumPy 2.1.3 and Matplotlib 3.10.6, with SciPy 1.16.3 and statsmodels 0.14.5. Different fonts or library versions can change the PDF digest. Omit `--verify` to generate the figures without enforcing identical bytes.
+
 Chapter 14 of Statistics of Financial Markets, sixth edition. Slides 47–73.
 
 Run `python3 SFE_long_memory.py` with NumPy, SciPy, statsmodels and Matplotlib. The script retrieves [four frozen daily index series](https://github.com/achl0902-web/back-testing/tree/128d3f3fb9c08be57899967ac1489e1ecfaa5835/qld/data/macro), writes [estimates.csv](estimates.csv) and renders the 27 figures as transparent PNGs and vector PDFs. For offline use, save Y_GDAXI.csv, Y_FTSE.csv, Y_N225.csv and Y_RUT.csv next to the script without the Y_ prefix. Remove local copies to restore the pinned data source.

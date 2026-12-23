@@ -4,6 +4,26 @@
 </a>
 </div>
 
+## Reproduce the Keynote graphics for SFE6 Chapter 14
+
+Run [SFE6_slides.py](SFE6_slides.py) from a checkout of this folder with the adjacent Python modules and [QuantLet logo](SFE6_QuantLet.png).
+
+```bash
+python3 SFE6_slides.py --verify
+```
+
+The script computes the plots and writes transparent PDF and PNG files in `SFE6_figures/`. Each PDF is the 900 × 640 point graphic layer, including its labels and footer. Keynote provides separate editable equations, bullets and slide titles. The standalone examples below have their own dimensions.
+
+**Reference PDFs by Keynote navigator number** (the cover is slide 1, hidden slides are skipped)
+
+[2](SFE6_reference/slide_02.pdf) · [5](SFE6_reference/slide_05.pdf) · [21](SFE6_reference/slide_21.pdf) · [27](SFE6_reference/slide_27.pdf) · [36](SFE6_reference/slide_36.pdf)
+
+The code reads the [pinned daily DAX series](https://github.com/achl0902-web/back-testing/blob/1299711f0c0449f0dd10d70bc22285e90e72384e/qld/data/macro/Y_GDAXI.csv). For offline use, save that file here as `GDAXI.csv`.
+
+The verification step compares SHA-256 digests with those of the PDFs embedded in the December 2026 four-market deck, excluding only the PDF creation date. It exits with an error on a difference. The reference files are for visual comparison and are never used as plot inputs.
+
+Tested on macOS with Helvetica Neue, Python 3.13.9, NumPy 2.1.3 and Matplotlib 3.10.6. Different fonts or library versions can change the PDF digest. Omit `--verify` to generate the figures without enforcing identical bytes.
+
 ## SFE6 · Chapter 14
 
 Daily DAX log returns in percent from 2 January 2018 to 21 December 2026.
