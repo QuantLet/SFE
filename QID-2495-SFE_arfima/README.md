@@ -52,3 +52,13 @@ Compare impulse responses for five orders of integration from −0.3 to 1. The r
 Run [SFE_arfima_regimes.py](SFE_arfima_regimes.py) with `python3 SFE_arfima_regimes.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
 
 [![Shock persistence](SFE_arfima_regimes.png)](SFE_arfima_regimes.pdf)
+
+## SFE6 · ARFIMA impulse responses
+
+At fixed d = 0.3, the AR coefficient affects the amplitude of the response while its tail exponent remains −0.7. The paired ARFIMA(1,d,1) paths use the same Gaussian shocks, a 5,000-step burn-in and 1,000 retained observations. Setting the AR and MA coefficients to 0.5 and 0.2 avoids unit roots and makes the effects of d = ±0.4 comparable.
+
+Run [SFE_arfima_examples.py](SFE_arfima_examples.py) with `python3 SFE_arfima_examples.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![ARFIMA impulse responses](SFE_arfima_scales.png)](SFE_arfima_scales.pdf)
+
+[![Matched ARFIMA paths](SFE_arfima_paths.png)](SFE_arfima_paths.pdf)

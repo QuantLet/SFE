@@ -32,3 +32,14 @@ Submitted[Python]: Thu, Aug 01 2019 by Justin Hellermann
 <img src="https://raw.githubusercontent.com/QuantLet/SFE/master/QID-1799-SFEtimegarch/SFEtimegarch_py.png" alt="Image" />
 </div>
 
+## SFE6 · GARCH volatility clusters
+
+Simulate GARCH(1,1) with coefficients 0.02, 0.12 and 0.86 and plot shocks with conditional bands of plus and minus two standard deviations. Compare variance forecast gaps for persistence 0.98 and 1. The final plot compares ARCH weights for FIGARCH(0,0.4,0) and GARCH(1,1) with alpha = 0.4 and beta = 0.55. The fractional weights decay as k raised to −1.4. See Baillie, Bollerslev and Mikkelsen (1996).
+
+Run [SFEtimegarch_memory.py](SFEtimegarch_memory.py) with `python3 SFEtimegarch_memory.py` in this directory. The script uses NumPy and Matplotlib. Each transparent PNG links to its vector PDF.
+
+[![GARCH volatility clusters](SFEtimegarch_clusters.png)](SFEtimegarch_clusters.pdf)
+
+[![GARCH and IGARCH forecast gaps](SFEtimegarch_persistence.png)](SFEtimegarch_persistence.pdf)
+
+[![FIGARCH and GARCH weights](SFEtimegarch_tail.png)](SFEtimegarch_tail.pdf)

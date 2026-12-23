@@ -25,3 +25,7 @@ Updated[SFE6LongMemory]: 2026-12-22
 Description[SFE6Hurst]: Compare impulse responses for five orders of integration from −0.3 to 1. The random walk retains the entire shock, whereas the nonstationary process with d = 0.7 eventually loses it.
 Python[SFE6Hurst]: SFE_arfima_regimes.py
 Updated[SFE6Hurst]: 2026-12-22
+
+Description[SFE6Models]: At fixed d = 0.3, the AR coefficient affects the amplitude of the response while its tail exponent remains −0.7. The paired ARFIMA(1,d,1) paths use the same Gaussian shocks, a 5,000-step burn-in and 1,000 retained observations. Setting the AR and MA coefficients to 0.5 and 0.2 avoids unit roots and makes the effects of d = ±0.4 comparable.
+Python[SFE6Models]: SFE_arfima_examples.py
+Updated[SFE6Models]: 2026-12-23

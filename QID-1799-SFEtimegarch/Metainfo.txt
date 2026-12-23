@@ -13,3 +13,7 @@ Author[Python]: Justin Hellermann
 
 Submitted: Tue, June 17 2014 by Thijs Benschop
 Submitted[Python]: Thu, Aug 01 2019 by Justin Hellermann
+
+Description[SFE6Models]: Simulate GARCH(1,1) with coefficients 0.02, 0.12 and 0.86 and plot shocks with conditional bands of plus and minus two standard deviations. Compare variance forecast gaps for persistence 0.98 and 1. The final plot compares ARCH weights for FIGARCH(0,0.4,0) and GARCH(1,1) with alpha = 0.4 and beta = 0.55. The fractional weights decay as k raised to −1.4. See Baillie, Bollerslev and Mikkelsen (1996).
+Python[SFE6Models]: SFEtimegarch_memory.py
+Updated[SFE6Models]: 2026-12-23
