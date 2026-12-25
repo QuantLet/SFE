@@ -7,3 +7,5 @@ Author: Awdesch Melzer
 Submitted: Thu, July 16 2015 by quantomas
 Datafiles: SFM02.dat
 Example: 'Plots log returns of exchange rate BP/USD and conditional volatility estimated using RBF neural networks for an AR(3)-ARCH(3) process with yields on 10 yrs. german bonds and log returns on Krugerrand gold as financial indicators.'
+Author[Python]: Wolfgang Karl Härdle
+Submitted[Python]: 2026-12-25

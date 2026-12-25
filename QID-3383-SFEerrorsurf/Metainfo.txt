@@ -10,3 +10,5 @@ Submitted[Matlab]: Tue, August 30 2016 by Xiu Xu
 Example:
 - 'Error surface of Q(w) with sigmoid function as activation function.'
 - 'Error surface of Q(w) with threshold function as activation function.'
+Author[Python]: Wolfgang Karl Härdle
+Submitted[Python]: 2026-12-25

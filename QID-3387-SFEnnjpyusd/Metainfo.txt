@@ -7,3 +7,5 @@ Author: Awdesch Melzer
 Submitted: Thu, July 16 2015 by quantomas
 Datafiles: XFGTHBbasket1.dat
 Example: 'Plots the real exchange rate JPY/USD (red) versus its approximation through RBF neural network (blue): training set(above) and forecasts(below).'
+Author[Python]: Wolfgang Karl Härdle
+Submitted[Python]: 2026-12-25

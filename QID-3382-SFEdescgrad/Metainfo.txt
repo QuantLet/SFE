@@ -8,3 +8,5 @@ Author[Matlab]: Ioana Balcau, Joanna Tomanek
 Submitted: Thu, July 16 2015 by quantomas
 Submitted[Matlab]: Tue, August 30 2016 by Xiu Xu
 Example: 'Plot of gradients descent proceedings.'
+Author[Python]: Wolfgang Karl Härdle
+Submitted[Python]: 2026-12-25
