@@ -1,0 +1,15 @@
+Name of Quantlet: SFEnnDAX
+
+Published in: Statistics of Financial Markets, Chapter 20
+
+Description: 'Forecasts absolute DAX log returns with a four-unit neural network and compares 249 one-day forecasts with ARMA(1,2) and the training mean. Illustrates OR and XOR decision boundaries.'
+
+Keywords: neural networks, DAX, finance, forecasting, machine learning, time series
+
+Author: Wolfgang Karl Härdle
+
+Submitted: 2026/12/25
+
+Datafile: GDAXI.csv
+
+Output: 'xor.png, forecast.png, loss.png'

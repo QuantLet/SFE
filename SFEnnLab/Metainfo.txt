@@ -1,0 +1,15 @@
+Name of Quantlet: SFEnnLab
+
+Published in: Statistics of Financial Markets, Chapter 20
+
+Description: 'Tests cross-market look-ahead bias with the Russell 2000, evaluates a DAX loss alarm and replicates a butterfly payoff with three ReLU units.'
+
+Keywords: neural networks, DAX, finance, forecasting, machine learning, time series
+
+Author: Wolfgang Karl Härdle
+
+Submitted: 2026/12/25
+
+Datafile: GDAXI.csv, RUT.csv
+
+Output: 'clock.png, alarm.png, butterfly.png'
